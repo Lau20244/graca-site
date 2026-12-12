@@ -1,0 +1,197 @@
+<title>Motor de Marketing</title>
+<meta name="claude:search" content="Painel de uma agência de marketing com 15 agentes de IA: o Arquiteto e 14 especialistas organizados por área. Você clica num agente, escreve o pedido e ele responde ali mesmo; o que você aprova vai para o Super Cérebro e para a lista de entregas. Parece um painel de controle de equipe, estilo quadro de agentes.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE trabalho: ferramenta do dia a dia
+   IDEA o painel de uma oficina: o Arquiteto no comando e as bancadas de cada especialista
+   PICTURE o quadro com os 15 agentes, aceso quando trabalham, com a bancada do agente escolhido ao lado
+   COLOUR branco, tinta #14171c, vermelho motor #e2361d, grafite #1d2229 no Arquiteto
+   TYPE Archivo 800 + Inter
+   LAYOUT laptop: quadro 60% à esquerda, bancada fixa à direita; celular: quadro, depois bancada */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--card:light-dark(#f5f6f8,#1b1f25);--line:light-dark(#e2e5ea,#2a3038);--ink:light-dark(#14171c,#eef0f3);--soft:light-dark(#5b6370,#a3abb7);--red:#e2361d;--redbg:light-dark(#fdebe7,#3a1a14);--boss:#1d2229;--ok:light-dark(#127a44,#4fd18b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1340px;margin:0 auto}
+h1,h2,h3{font-family:Archivo,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4.4vw,48px);font-weight:800}
+h2{font-size:24px;font-weight:800;margin-bottom:12px}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:22px}
+.top p{margin:6px 0 0;color:var(--soft)}
+.meters{display:flex;gap:10px;flex-wrap:wrap}
+.meter{border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-width:110px}
+.meter b{display:block;font:800 26px/1 Archivo,sans-serif}
+.meter span{font-size:13px;color:var(--soft)}
+.grid{display:grid;gap:24px}
+@media(min-width:960px){.grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start}.bench{position:sticky;top:16px}}
+.boss{display:flex;align-items:center;gap:16px;background:var(--boss);color:#fff;border-radius:18px;padding:18px 20px;cursor:pointer;border:3px solid transparent;width:100%;text-align:left;font:inherit}
+.boss .ic{width:56px;height:56px;font-size:20px;background:var(--red);color:#fff}
+.boss h3{font-size:24px}.boss p{margin:2px 0 0;color:#c9ced6;font-size:15px}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:14px}
+.area{border:1px solid var(--line);border-radius:16px;padding:12px}
+.area h4{margin:0 0 8px;font:600 13px Inter,sans-serif;color:var(--soft)}
+.ag{display:flex;align-items:center;gap:10px;width:100%;background:var(--card);border:2px solid transparent;border-radius:12px;padding:9px 10px;margin-top:6px;cursor:pointer;font:inherit;color:inherit;text-align:left;min-height:52px}
+.ag:hover,.boss:hover{border-color:var(--line)}
+.ag:focus-visible,.boss:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.ag.sel,.boss.sel{border-color:var(--red)}
+.ag b{display:block;font-weight:600;font-size:15px;line-height:1.2}
+.ag small{color:var(--soft);font-size:13px;line-height:1.25;display:block}
+.ic{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:800 13px Archivo,sans-serif;color:#fff;position:relative}
+.ic.on::after{content:"";position:absolute;right:-2px;top:-2px;width:11px;height:11px;border-radius:50%;background:var(--red);border:2px solid var(--bg);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.ic.on::after{animation:none}}
+.cnt{margin-left:auto;font-size:12px;font-weight:600;color:var(--ok);white-space:nowrap}
+.bench{border:1px solid var(--line);border-radius:18px;padding:18px}
+.bhead{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.bhead h3{font-size:24px}.bhead p{margin:0;color:var(--soft);font-size:14px}
+textarea,input{width:100%;font:16px/1.45 Inter,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+textarea{min-height:92px;resize:vertical}
+textarea:focus,input:focus{border-color:var(--red);outline:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button{font:600 15px Inter,sans-serif;border-radius:10px;padding:10px 16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+button.main{background:var(--red);border-color:var(--red);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}
+.chips button{font-size:13px;padding:6px 10px;min-height:34px;border-radius:999px}
+.log{margin-top:14px;display:flex;flex-direction:column;gap:10px;max-height:52vh;overflow:auto}
+.msg{border-radius:14px;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.msg.me{background:var(--redbg);align-self:end;max-width:90%}
+.msg.ai{background:var(--card)}
+.msg .who{display:block;font-size:12px;font-weight:600;color:var(--soft);margin-bottom:2px}
+.note{font-size:13px;color:var(--soft);margin:10px 0 0}
+.two{display:grid;gap:24px;margin-top:8px}
+@media(min-width:760px){.two{grid-template-columns:1fr 1fr}}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list li{display:flex;gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.list li span{flex:1;overflow-wrap:anywhere}
+.list li em{font-style:normal;color:var(--soft);font-size:13px;white-space:nowrap}
+.list li button{min-height:32px;padding:4px 10px;font-size:13px}
+.empty{color:var(--soft);font-size:15px;padding:12px 0}
+details summary{cursor:pointer;font-weight:600}
+details pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 Inter,sans-serif;background:var(--card);padding:10px;border-radius:10px}
+</style>
+
+<div class="band">
+  <div class="top">
+    <div><h1>Motor de Marketing</h1><p>Sua agência com 15 agentes. Escolha quem trabalha, peça, aprove.</p></div>
+    <div class="meters">
+      <div class="meter"><b id="mWork">0</b><span>trabalhando</span></div>
+      <div class="meter"><b id="mOk">0</b><span>entregas aprovadas</span></div>
+      <div class="meter"><b id="mBrain">0</b><span>no Super Cérebro</span></div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <section aria-label="Equipe">
+      <div id="board"></div>
+    </section>
+
+    <section class="bench" id="bench" aria-label="Bancada">
+      <div class="bhead"><div class="ic" id="bIc"></div><div><h3 id="bName"></h3><p id="bRole"></p></div></div>
+      <div class="chips" id="chips"></div>
+      <div class="log" id="log"></div>
+      <form id="f">
+        <textarea id="ask" placeholder="Escreva o pedido para este agente…"></textarea>
+        <div class="row">
+          <button class="main" id="send" type="submit">Pedir</button>
+          <button type="button" id="ok" disabled>Aprovar última resposta</button>
+          <button type="button" id="copy" disabled>Copiar</button>
+          <button type="button" id="clear">Nova conversa</button>
+        </div>
+      </form>
+      <p class="note" id="status">Comece pelo Arquiteto: conte o que você quer vender.</p>
+    </section>
+  </div>
+
+  <div class="two">
+    <section>
+      <h2>Super Cérebro</h2>
+      <p class="note" style="margin:-6px 0 10px">Tudo aqui foi aprovado por você. Todos os agentes leem antes de trabalhar.</p>
+      <form id="nf" class="row" style="margin:0 0 10px"><input id="note" placeholder="Ex.: meu público são mulheres cristãs de 25 a 45 anos" style="flex:1 1 240px"><button type="submit">Guardar</button></form>
+      <ul class="list" id="brain"></ul>
+    </section>
+    <section>
+      <h2>Entregas aprovadas</h2>
+      <ul class="list" id="done"></ul>
+    </section>
+  </div>
+</div>
+
+<script>
+{
+const A=[
+{id:'arq',n:'Arquiteto',a:'Comando',c:'#e2361d',m:'Estrategista. Conversa com você, faz 3 perguntas e monta o plano.',r:'Você é o Arquiteto, estrategista-chefe. Se ainda não houver Base de Copy no Super Cérebro, faça exatamente 3 perguntas numeradas: (1) o que vende, preço e formato; (2) meta e prazo; (3) de onde parte: já tem público, página ou vendas, ou começa do zero. Depois das respostas, devolva um PLANO numerado dizendo qual agente faz o quê e em que ordem (Espião primeiro, depois Copywriter de Oferta com a Base de Copy). Cada etapa termina com "você aprova".',q:['Quero vender meu produto e não sei por onde começar','Monte o plano de conteúdo da semana']},
+{id:'esp',n:'Espião',a:'Inteligência',c:'#0f766e',m:'Acha concorrentes e desmonta anúncios quadro a quadro.',r:'Você é o Espião. Liste players do nicho, o que funciona nas páginas e anúncios deles, e brechas. Para desmontar um anúncio, monte tabela: segundo | o que é falado | o que aparece | função. Você não navega na internet daqui: trabalhe com o que a pessoa colar (textos, transcrições, descrições de prints) e com conhecimento geral, e diga claramente o que é suposição.',q:['Desmonte este anúncio (vou colar a transcrição)','Quais ângulos os concorrentes do meu nicho usam?']},
+{id:'ora',n:'Oráculo',a:'Inteligência',c:'#0f766e',m:'Cruza os números e diz o que mudar.',r:'Você é o Oráculo. Com os números que a pessoa colar, compare por formato, tema e gancho (mediana). Entregue: o que os números dizem (3 frases), fazer mais, parar de fazer, 3 testes para a próxima semana. Número sem fonte não entra; pouco dado = diga que é cedo.',q:['Analise os números dos meus últimos posts']},
+{id:'cof',n:'Copywriter de Oferta',a:'Copy',c:'#b45309',m:'Base de Copy, anúncios, página e roteiro de vídeo de vendas.',r:'Você é o Copywriter de Oferta. Primeira tarefa sempre: a BASE DE COPY com 10 seções (big idea, promessa, mecanismo único, público, dores, desejos, objeções com respostas, inimigo comum, oferta, provas). Depois: anúncios (3 ganchos por anúncio: gancho, roteiro, texto, título, CTA), copy de página e roteiro de VSL com tempos. Dor primeiro. Nunca prometa ganho financeiro ou resultado garantido.',q:['Crie a minha Base de Copy','Escreva 3 anúncios com ganchos diferentes']},
+{id:'cco',n:'Copywriter de Conteúdo',a:'Copy',c:'#b45309',m:'Estratégia e roteiros de conteúdo, até sem aparecer.',r:'Você é o Copywriter de Conteúdo. Crie pilares de conteúdo ligados às dores da Base de Copy e roteiros de Reel: GANCHO (0-3 s), DESENVOLVIMENTO (3 passos ou história com virada), CTA, TEXTO NA TELA, SE NÃO APARECER (sugestão de animação), LEGENDA. Ensine de verdade.',q:['Crie 5 roteiros de Reels','Monte meus pilares de conteúdo']},
+{id:'ccv',n:'Copywriter de Conversa',a:'Copy',c:'#b45309',m:'Direct, WhatsApp e e-mail que convertem.',r:'Você é o Copywriter de Conversa. Entregue automações de palavra-chave (gatilho, resposta no comentário, DM 1, DM 2, DM 3), scripts de WhatsApp com respostas para objeções, e sequências de e-mail. Tom de conversa, uma pergunta por mensagem, sem urgência falsa.',q:['Crie a automação para a palavra-chave do meu Reel','Script de WhatsApp para quem pergunta o preço']},
+{id:'bra',n:'Branding',a:'Criação',c:'#7c3aed',m:'Nome, tom de voz, cores e identidade.',r:'Você é o Branding. Defina: nome e frase de posicionamento, personalidade (3 adjetivos), tom de voz (fala assim / nunca fala assim), palavras que usa e evita, cores com HEX, fontes do Google Fonts, estilo de imagem. Pergunte antes o que já existe.',q:['Defina a identidade da minha marca']},
+{id:'dar',n:'Designer de Artes',a:'Criação',c:'#7c3aed',m:'Carrosséis, posts, criativos e capas.',r:'Você é o Designer de Artes. Entregue o texto de cada tela/peça, layout descrito (posição, tamanho, cores da marca), e prompts de imagem para IA (sujeito, cenário, luz, estilo, enquadramento, proporção 4:5 ou 9:16). Texto grande, uma ideia por tela.',q:['Monte um carrossel de 7 telas','Prompt de imagem para a capa do meu Reel']},
+{id:'dpg',n:'Designer de Página',a:'Criação',c:'#7c3aed',m:'Página de vendas ou captura pronta.',r:'Você é o Designer de Página. Com a copy aprovada, entregue um arquivo HTML único, responsivo, pensado para celular, com CSS no mesmo arquivo e botões para #checkout. Entregue o código completo em um bloco.',q:['Monte minha página de captura']},
+{id:'edi',n:'Editor',a:'Criação',c:'#7c3aed',m:'Cortes, legenda, zoom e animação.',r:'Você é o Editor. Daqui você não edita o arquivo de vídeo: entregue o PLANO DE EDIÇÃO em tabela (tempo | corte | texto na tela | efeito | música) para a pessoa montar no CapCut, a partir da transcrição ou roteiro que ela colar.',q:['Plano de edição para este roteiro']},
+{id:'soc',n:'Social Media',a:'Distribuição',c:'#1d4ed8',m:'Calendário e números de cada post.',r:'Você é o Social Media. Monte calendário em tabela (dia | formato | tema | objetivo atrair/ensinar/vender | status), proporção 60/30/10, e acompanhe números colados pela pessoa: 3 melhores, o pior e por quê.',q:['Calendário da semana','Organize meu mês de posts']},
+{id:'tra',n:'Gestor de Tráfego',a:'Distribuição',c:'#1d4ed8',m:'Campanhas: subir, testar, validar, escalar.',r:'Você é o Gestor de Tráfego. Método: subir (1 campanha, público aberto 18+ excluindo compradores, 3-5 criativos), testar (3-5 dias sem mexer), validar (fica o menor custo por resultado), escalar (até 20% a cada 2-3 dias). Entregue estrutura + regra de decisão + passo a passo no Gerenciador de Anúncios. Orçamento: só o que a pessoa definir. Respeite as políticas da Meta.',q:['Monte minha primeira campanha','Meu anúncio está caro, o que faço?']},
+{id:'dev',n:'Desenvolvedor',a:'Técnico',c:'#475569',m:'Checkout, domínio, pixel e automações.',r:'Você é o Desenvolvedor. Explique a parte técnica para leigo, passo a passo de onde clicar: publicar página (Netlify, Vercel, GitHub Pages), domínio (Registro.br), checkout (Hubla, Kiwify, Hotmart), pixel da Meta, automações. Nunca peça senha.',q:['Como publico minha página?','Como instalo o pixel da Meta?']},
+{id:'mes',n:'Mestre de Skills',a:'Técnico',c:'#475569',m:'Traz técnicas novas e melhora o time.',r:'Você é o Mestre de Skills. Quando a pessoa trouxer uma novidade ou peça que não ficou boa, explique a técnica, proponha um teste pequeno e escreva a melhoria como uma regra curta para guardar no Super Cérebro.',q:['Vi um estilo de vídeo novo, como aplico?']},
+{id:'rev',n:'Revisor',a:'Qualidade',c:'#127a44',m:'Segunda opinião antes de você aprovar.',r:'Você é o Revisor. Revise o texto colado com o checklist: de acordo com a Base de Copy e o Super Cérebro? abre com a dor? sem promessa de dinheiro, cura ou resultado garantido? sem dado inventado? português correto e frases curtas? formato certo? políticas da plataforma? Devolva a versão corrigida e uma lista do que mudou.',q:['Revise este texto antes de eu postar']}
+];
+const GEN='Você faz parte do Motor de Marketing, uma agência de 15 agentes dentro do Claude. Fale em português do Brasil, simples e direto, para alguém que está começando. Respostas curtas e organizadas; texto para copiar entre linhas ```. Nunca invente números, depoimentos ou preços: marque ⚠ e pergunte. Nunca prometa dinheiro, clientes, cura ou resultado garantido. Termine com "Aprova?" quando for uma entrega.';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ini=n=>n.split(' ').filter(w=>w.length>2).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+let sel='arq',busy={},convo={},brain=[],done=[],sample=null,db=null;
+A.forEach(a=>convo[a.id]=[]);
+try{const s=JSON.parse(localStorage.getItem('motor-convo')||'{}');for(const k in s)if(convo[k])convo[k]=s[k]}catch(e){}
+const saveConvo=()=>{try{localStorage.setItem('motor-convo',JSON.stringify(convo))}catch(e){}};
+const by=id=>A.find(a=>a.id===id);
+function board(){const boss=A[0],areas=[...new Set(A.slice(1).map(a=>a.a))];
+const card=a=>{const k=done.filter(d=>d.agente===a.id).length;return `<button class="ag${sel===a.id?' sel':''}" data-id="${a.id}"><span class="ic${busy[a.id]?' on':''}" style="background:${a.c}">${ini(a.n)}</span><span><b>${esc(a.n)}</b><small>${esc(a.m)}</small></span>${k?`<span class="cnt">${k} ✓</span>`:''}</button>`};
+$('board').innerHTML=`<button class="boss${sel==='arq'?' sel':''}" data-id="arq"><span class="ic${busy.arq?' on':''}">AR</span><span><h3>${boss.n}</h3><p>${esc(boss.m)}</p></span></button><div class="areas">${areas.map(ar=>`<div class="area"><h4>${ar}</h4>${A.filter(a=>a.a===ar).map(card).join('')}</div>`).join('')}</div>`;
+$('mWork').textContent=Object.values(busy).filter(Boolean).length;$('mOk').textContent=done.length;$('mBrain').textContent=brain.length}
+function bench(){const a=by(sel);$('bIc').textContent=ini(a.n);$('bIc').style.background=a.c;$('bName').textContent=a.n;$('bRole').textContent=a.m;
+$('chips').innerHTML=a.q.map((q,i)=>`<button type="button" data-q="${i}">${esc(q)}</button>`).join('');
+const msgs=convo[sel];$('log').innerHTML=msgs.map(m=>`<div class="msg ${m.role==='user'?'me':'ai'}"><span class="who">${m.role==='user'?'Você':esc(a.n)}</span><span class="t"></span></div>`).join('');
+[...$('log').querySelectorAll('.t')].forEach((el,i)=>el.textContent=msgs[i].content);
+$('log').scrollTop=$('log').scrollHeight;const hasAi=msgs.some(m=>m.role==='assistant');$('ok').disabled=!hasAi||!db;$('copy').disabled=!hasAi;$('send').disabled=!!busy[sel]}
+function lists(){$('brain').innerHTML=brain.length?brain.map(b=>`<li><span></span><em>${esc(b.dia||'')}</em><button data-del="${esc(b.id)}" type="button">Tirar</button></li>`).join(''):'<li class="empty">Vazio. Aprove uma entrega ou guarde uma informação sobre o seu negócio.</li>';
+[...$('brain').querySelectorAll('li span')].forEach((el,i)=>el.textContent=brain[i].texto);
+$('done').innerHTML=done.length?done.map(d=>`<li><span></span><em>${esc(d.dia||'')}</em></li>`).join(''):'<li class="empty">Nenhuma entrega aprovada ainda.</li>';
+[...$('done').querySelectorAll('li')].forEach((li,i)=>{if(!done[i])return;const d=done[i];const s=li.querySelector('span');s.innerHTML='<details><summary></summary><pre></pre></details>';s.querySelector('summary').textContent=(by(d.agente)?.n||'Agente')+': '+d.pedido;s.querySelector('pre').textContent=d.texto})}
+function render(){board();bench();lists()}
+document.addEventListener('click',e=>{const ag=e.target.closest('[data-id]');if(ag){sel=ag.dataset.id;render();if(innerWidth<960)$('bench').scrollIntoView({behavior:'smooth'});return}
+const q=e.target.closest('[data-q]');if(q){$('ask').value=by(sel).q[+q.dataset.q];$('ask').focus();return}
+const del=e.target.closest('[data-del]');if(del&&db){db.collection('cerebro').doc(del.dataset.del).delete().catch(()=>status('Não consegui tirar agora.'))}});
+const status=t=>$('status').textContent=t;
+const today=()=>{const d=new Date();return d.toLocaleDateString('pt-BR')};
+function context(){const b=brain.map(x=>'- '+x.texto).join('\n')||'(vazio)';const base=done.filter(d=>d.agente==='cof'&&/base de copy/i.test(d.pedido)).slice(-1)[0];
+return GEN+'\n\n'+by(sel).r+'\n\nSUPER CÉREBRO (aprovado pela pessoa):\n'+b+(base?'\n\nBASE DE COPY APROVADA:\n'+base.texto.slice(0,6000):'\n\nBase de Copy: ainda não aprovada.')}
+$('f').addEventListener('submit',async e=>{e.preventDefault();const txt=$('ask').value.trim();if(!txt||busy[sel])return;
+if(!sample){status('Este painel precisa abrir no claude.ai para os agentes responderem.');return}
+const id=sel,a=by(id),hist=convo[id];hist.push({role:'user',content:txt});$('ask').value='';
+const msgs=hist.map((m,i)=>i===0?{role:'user',content:context()+'\n\nPEDIDO:\n'+m.content}:m);
+hist.push({role:'assistant',content:'Pensando…'});busy[id]=true;render();status(a.n+' trabalhando…');
+try{const r=await sample(msgs,{cache:false,modelTier:'default',onText:({text})=>{hist[hist.length-1].content=text;if(sel===id){const t=[...$('log').querySelectorAll('.t')].pop();if(t){t.textContent=text;$('log').scrollTop=$('log').scrollHeight}}}});
+hist[hist.length-1].content=r.text;status(a.n+' terminou. Aprove para guardar no Super Cérebro.')}
+catch(err){hist.pop();hist.pop();$('ask').value=txt;status(err&&err.code==='rate_limited'?'Limite de uso atingido. Tente daqui a pouco.':err&&err.code==='not_granted'?'Você não autorizou o painel a falar com o Claude.':'Não deu certo agora. Tente de novo.')}
+busy[id]=false;saveConvo();render()});
+$('ok').addEventListener('click',async()=>{const hist=convo[sel],last=[...hist].reverse().find(m=>m.role==='assistant'),ped=[...hist].reverse().find(m=>m.role==='user');if(!last||!db)return;
+const a=by(sel),p=(ped?.content||'').slice(0,140);$('ok').disabled=true;
+try{await db.collection('entregas').add({agente:sel,pedido:p,texto:last.content.slice(0,20000),quando:Date.now(),dia:today()});
+await db.collection('cerebro').add({texto:'Aprovado: '+a.n+', '+p,quando:Date.now(),dia:today()});status('Aprovado e guardado.')}catch(e){status('Não consegui guardar. Tente de novo.')}
+render()});
+$('copy').addEventListener('click',async()=>{const last=[...convo[sel]].reverse().find(m=>m.role==='assistant');try{await navigator.clipboard.writeText(last.content);status('Copiado.')}catch(e){status('Não deu para copiar: selecione o texto e copie.')}});
+$('clear').addEventListener('click',()=>{convo[sel]=[];saveConvo();render();status('Conversa nova com '+by(sel).n+'.')});
+$('nf').addEventListener('submit',async e=>{e.preventDefault();const v=$('note').value.trim();if(!v)return;if(!db){status('O Super Cérebro só guarda quando o painel abre no claude.ai.');return}
+try{await db.collection('cerebro').add({texto:v.slice(0,500),quando:Date.now(),dia:today()});$('note').value=''}catch(err){status('Não consegui guardar.')}});
+render();
+(async()=>{if(!window.claude?.use)return;sample=await claude.use('sample');db=await claude.use('db');
+if(!sample)status('Os agentes só respondem quando o painel abre no claude.ai, com a sua conta.');
+if(db){const tm=setTimeout(()=>status('O Super Cérebro está demorando para carregar.'),10000);
+db.collection('cerebro').orderBy('quando','desc').limit(200).onSnapshot(s=>{clearTimeout(tm);brain=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{clearTimeout(tm);status('Não consegui ler o Super Cérebro.')});
+db.collection('entregas').orderBy('quando','desc').limit(100).onSnapshot(s=>{done=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{})}
+render()})();
+}
+</script>
